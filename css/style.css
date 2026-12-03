@@ -4,8 +4,10 @@
    ========================================================== */
 
 /* Variáveis de cor: mude aqui para personalizar o app inteiro.
-   PADRÃO = ESCURO. O claro só é aplicado se a pessoa escolher no botão. */
+   As cores abaixo são o tema ESCURO. O atributo data-tema no <html>
+   alterna entre escuro e claro; no modo automático ele segue o celular. */
 :root {
+  color-scheme: dark;             /* deixa inputs/scrollbars escuros também */
   --cor-principal: #d4a373;      /* caramelo */
   --cor-destaque: #e6bd90;
   --cor-fundo: #17120f;
@@ -23,8 +25,9 @@
   --sombra: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
-/* Tema claro, apenas quando escolhido manualmente no botão do topo */
+/* Tema claro: escolhido manualmente no botão do topo */
 :root[data-tema="claro"] {
+  color-scheme: light;
   --cor-principal: #6f4e37;      /* marrom café */
   --cor-destaque: #d4a373;
   --cor-fundo: #fff8f0;          /* creme */
@@ -147,6 +150,51 @@ main {
   color: var(--cor-botao-texto);
 }
 
+/* ---------- Busca por nome ---------- */
+.campo-busca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  margin-bottom: 12px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  box-shadow: var(--sombra);
+  transition: border-color 0.2s;
+}
+
+.campo-busca:focus-within {
+  border-color: var(--cor-principal);
+}
+
+.campo-busca > .icone {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--cor-texto-suave);
+}
+
+.campo-busca input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--cor-texto);
+  font: inherit;         /* usa a mesma fonte do app */
+}
+
+.campo-busca input::placeholder {
+  color: var(--cor-texto-suave);
+}
+
+.resultado-info {
+  margin-bottom: 12px;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
 /* ---------- Cards de produto ---------- */
 .lista-produtos {
   display: flex;
@@ -230,6 +278,9 @@ main {
   .lista-produtos {
     display: grid;
     grid-template-columns: 1fr 1fr;
+  }
+  .lista-produtos .vazio {
+    grid-column: 1 / -1;  /* mensagem de "nada encontrado" ocupa a linha toda */
   }
 }
 

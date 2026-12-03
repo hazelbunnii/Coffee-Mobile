@@ -6,18 +6,18 @@
 // ==========================================================
 
 // Mude o número da versão sempre que alterar a lista de arquivos abaixo
-const CACHE = "cafe-mobile-v4";
+const CACHE = "cafe-mobile-v5";
 
 const ARQUIVOS = [
   "./",
   "./index.html",
-  "./css/style.css?v4",
-  "./js/dados.js?v4",
-  "./js/icones.js?v4",
-  "./js/tema.js?v4",
-  "./js/app.js?v4",
-  "./js/camera.js?v4",
-  "./js/pwa.js?v4",
+  "./css/style.css?v5",
+  "./js/dados.js?v5",
+  "./js/icones.js?v5",
+  "./js/tema.js?v5",
+  "./js/app.js?v5",
+  "./js/camera.js?v5",
+  "./js/pwa.js?v5",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

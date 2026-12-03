@@ -9,6 +9,14 @@ function formatarPreco(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+// Remove acentos e deixa tudo minúsculo, para "pao" encontrar "Pão de queijo"
+function normalizarTexto(texto) {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
 // Mostra uma mensagem rápida na parte de baixo da tela
 let temporizadorAviso;
 function mostrarAviso(texto) {
@@ -43,6 +51,11 @@ function abrirTela(idTela) {
     aba.classList.toggle("ativa", aba.dataset.tela === idTela);
   }
   window.scrollTo(0, 0);
+
+  // Ao abrir a busca, deixa o campo pronto para digitar
+  if (idTela === "tela-busca") {
+    campoBusca.focus({ preventScroll: true });
+  }
 
   // Saiu da tela da câmera? Desliga a câmera para economizar bateria
   if (idTela !== "tela-camera") {
@@ -97,6 +110,47 @@ for (const botao of botoesFiltro) {
     mostrarCardapio(botao.dataset.categoria);
   });
 }
+
+// ---------- Busca por nome ----------
+
+const campoBusca = document.querySelector("#busca");
+const listaBusca = document.querySelector("#lista-busca");
+const buscaInfo = document.querySelector("#busca-info");
+
+function mostrarBusca() {
+  const texto = normalizarTexto(campoBusca.value.trim());
+
+  // filter + includes: procura o texto digitado dentro do nome do produto
+  const encontrados = produtos.filter(function (produto) {
+    return normalizarTexto(produto.nome).includes(texto);
+  });
+
+  listaBusca.innerHTML = "";
+
+  if (encontrados.length === 0) {
+    listaBusca.innerHTML =
+      '<p class="vazio">Nenhum item encontrado. Tente outro nome.</p>';
+    buscaInfo.textContent = "";
+    buscaInfo.hidden = true;
+    return;
+  }
+
+  for (const produto of encontrados) {
+    listaBusca.appendChild(criarCard(produto));
+  }
+
+  buscaInfo.hidden = false;
+  if (texto === "") {
+    buscaInfo.textContent = encontrados.length + " itens no cardápio";
+  } else {
+    buscaInfo.textContent =
+      encontrados.length +
+      (encontrados.length === 1 ? " item encontrado" : " itens encontrados");
+  }
+}
+
+// O evento "input" dispara a cada letra digitada (ou apagada)
+campoBusca.addEventListener("input", mostrarBusca);
 
 // ---------- Pedido ----------
 
@@ -219,4 +273,5 @@ document.querySelector("#btn-finalizar").addEventListener("click", finalizarPedi
 
 // ---------- Início ----------
 mostrarCardapio("Todos");
+mostrarBusca();
 mostrarPedido();
